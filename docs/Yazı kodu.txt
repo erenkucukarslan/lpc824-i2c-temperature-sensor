@@ -1,0 +1,12 @@
+$portName="COM17"; $baud=115200
+$sp = New-Object System.IO.Ports.SerialPort $portName,$baud,"None",8,"One"
+$sp.Handshake="None"; $sp.DtrEnable=$false; $sp.RtsEnable=$false; $sp.ReadTimeout=50
+$sp.Open()
+Write-Host "Dinleniyor... Ctrl+C ile cik."
+try{
+  while($true){
+    $d=$sp.ReadExisting()
+    if($d.Length -gt 0){ Write-Host -NoNewline $d }
+    Start-Sleep -Milliseconds 50
+  }
+} finally { $sp.Close(); $sp.Dispose() }
